@@ -15,6 +15,10 @@ claude plugin marketplace add srezai-team/claude-code-srezai
 claude plugin install srezai@srezai
 ```
 
+> The `srezai-mcp` repository also carries an older minimal plugin named
+> `srezai-web-access` for keyless use. Install one or the other, not both: they
+> expose the same MCP server under the same name.
+
 When Claude Code enables the plugin, it asks for a **srezAI API key**. Create
 one at [srezai.ru/dashboard](https://srezai.ru/dashboard). The key is stored in
 Claude Code's credential store (it is marked sensitive) and is sent only to
