@@ -1,6 +1,6 @@
 ---
 name: web
-description: Web access through srezAI's hosted MCP server: live search, clean page reading (including PDF and Office files), cited answers and research, claim verification, site maps and crawls, schema extraction, and video transcripts. Use when the user needs current facts, Russian-language sources, page contents, citations, or a site overview, especially when Claude Code's built-in WebSearch or WebFetch misses the source or cannot read the file. Prefer these tools over guessing from memory.
+description: Web access through srezAI's hosted MCP server: live web and image search, clean page reading (including PDF and Office files), cited answers and research, claim verification, site maps and crawls, schema extraction, browser tasks, and video transcripts. Use when the user needs current facts, Russian-language sources, page contents, citations, an image, a site overview, or a multi-step browser task, especially when Claude Code's built-in WebSearch or WebFetch misses the source or cannot read the file. Prefer these tools over guessing from memory.
 ---
 
 # srezAI web access
@@ -12,6 +12,7 @@ srezAI is connected as an MCP server named `srezai`. Its tools are exposed to th
 | Need | Tool | Cost |
 |---|---|---|
 | Find pages, news, or documents; get titles and snippets | `mcp__srezai__web_search` | 1 credit per call |
+| Find images, photos, logos, or diagrams | `mcp__srezai__image_search` | 1 credit |
 | Read one page as clean Markdown (HTML, PDF, Office) | `mcp__srezai__read_url` | 1 credit |
 | Read up to 10 known URLs | `mcp__srezai__read_urls` | 1 credit per URL |
 | Get a ready answer with citations | `mcp__srezai__answer_search` | 3–10 credits |
@@ -20,11 +21,12 @@ srezAI is connected as an MCP server named `srezai`. Its tools are exposed to th
 | Pull 2–5 values from a page using a JSON schema | `mcp__srezai__extract` | 2 credits per page |
 | List a site's pages or find its PDFs | `mcp__srezai__map` | 1 credit per 10 URLs |
 | Read a section of a site | `mcp__srezai__crawl` | map + 1 credit per page |
+| Open a site and click, fill, or navigate to finish a task | `mcp__srezai__browser_task` | 20 credits per successful task |
 | Get a video transcript with timecodes | `mcp__srezai__video_srt` | 15 credits per video |
 | Screenshot a page and inspect its layout | `mcp__srezai__fetch_page` | 3 credits |
 | Check the account balance and quota | `mcp__srezai__get_usage` | free |
 
-Prefer `web_search` + `read_url` for ordinary factual work. Use `answer_search` when the user wants a synthesized answer; use `deep_research` only when the task genuinely needs a multi-step report. For broad site questions, start with `map`, then `crawl` the relevant section; do not crawl an entire domain by default.
+Prefer `web_search` + `read_url` for ordinary factual work. Use `answer_search` when the user wants a synthesized answer; use `deep_research` only when the task genuinely needs a multi-step report. For broad site questions, start with `map`, then `crawl` the relevant section; do not crawl an entire domain by default. `yt_srt` is an older alias of `video_srt`: call `video_srt`.
 
 ## Rules for using the results
 

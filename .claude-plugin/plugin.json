@@ -1,8 +1,8 @@
 {
   "name": "srezai",
   "displayName": "srezAI Web Access",
-  "version": "0.1.0",
-  "description": "Web search, clean page reading, cited fact checks, site maps and video transcripts through srezAI's remote MCP server.",
+  "version": "0.1.1",
+  "description": "srezAI web search and page reading for Claude Code via a hosted MCP server: Russian-web coverage, browser tasks, fact checks, site maps and transcripts.",
   "author": {
     "name": "srezAI",
     "url": "https://srezai.ru"
@@ -13,10 +13,15 @@
   "license": "MIT",
   "keywords": [
     "srezai",
+    "claude-code",
+    "claude-plugin",
     "web-search",
+    "web-fetch",
     "mcp",
     "research",
     "fact-check",
+    "image-search",
+    "browser-task",
     "russian-web"
   ],
   "userConfig": {

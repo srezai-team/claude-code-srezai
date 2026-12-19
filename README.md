@@ -1,9 +1,10 @@
 # srezAI for Claude Code
 
 A [Claude Code](https://code.claude.com) plugin that connects srezAI's hosted
-MCP server and teaches Claude when to use it: live web search, clean Markdown
-page reads (including PDF and Office documents), cited answers, fact checking,
-site maps, schema extraction and video transcripts.
+MCP server and teaches Claude when to use it: live web and image search, clean
+Markdown page reads (including PDF and Office documents) with strong
+Russian-language coverage, cited answers, fact checking, site maps, schema
+extraction, browser tasks and video transcripts.
 
 This repository is both the plugin and its own marketplace, so installation
 needs no separate catalog repository.
@@ -35,7 +36,7 @@ Restart Claude Code if the plugin was just installed.
 | Component | Name | What it does |
 |---|---|---|
 | MCP server | `srezai` | Remote HTTP MCP at `https://srezai.ru/api/mcp`, authenticated with the saved key |
-| Skill | `web` | Tells Claude which srezAI tool to use for a search, page read, fact check, crawl or transcript, and how to cite the result |
+| Skill | `web` | Tells Claude which srezAI tool to use for a search, page read, image search, fact check, crawl, browser task or transcript, and how to cite the result |
 | Command | `/srezai:usage` | Shows the srezAI balance, daily quota and recent spend |
 
 The MCP tools are exposed to Claude as `mcp__srezai__<tool>`:
@@ -54,6 +55,7 @@ The MCP tools are exposed to Claude as `mcp__srezai__<tool>`:
 | Video transcript | `video_srt` | 15 credits per video |
 | Browser screenshot | `fetch_page` | 3 credits |
 | Image search | `image_search` | 1 credit |
+| Browser task (click, fill, navigate) | `browser_task` | 20 credits per successful task |
 | Account balance and quota | `get_usage` | free |
 
 Prices and current limits are at [srezai.ru/pricing](https://srezai.ru/pricing);
@@ -65,8 +67,8 @@ No. Claude Code does not expose a web-provider switch to plugins, so the
 built-in `WebSearch` and `WebFetch` tools remain available. This plugin adds
 srezAI as an MCP server, and the `web` skill tells Claude to prefer it when it
 fits: Russian-language sources, PDFs and Office files, cited fact checks,
-site maps, schema extraction and transcripts. You can also say "use srezai"
-explicitly.
+site maps, schema extraction, image search, browser tasks and transcripts.
+You can also say "use srezai" explicitly.
 
 If you want to prevent built-in web tools from being used instead, add
 permission deny rules for `WebSearch` and `WebFetch` in your Claude Code
