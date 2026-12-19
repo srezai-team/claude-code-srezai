@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "srezai": {
+      "type": "http",
+      "url": "https://srezai.ru/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      },
+      "timeout": 120000
+    }
+  }
+}

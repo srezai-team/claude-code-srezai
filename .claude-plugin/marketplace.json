@@ -1,0 +1,16 @@
+{
+  "name": "srezai",
+  "description": "Official srezAI plugins for Claude Code",
+  "owner": {
+    "name": "srezAI",
+    "url": "https://srezai.ru"
+  },
+  "plugins": [
+    {
+      "name": "srezai",
+      "source": "./",
+      "description": "Web search, clean page reading, cited fact checks, site maps and video transcripts through srezAI's remote MCP server.",
+      "version": "0.1.0"
+    }
+  ]
+}

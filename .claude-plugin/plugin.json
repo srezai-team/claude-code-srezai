@@ -1,0 +1,31 @@
+{
+  "name": "srezai",
+  "displayName": "srezAI Web Access",
+  "version": "0.1.0",
+  "description": "Web search, clean page reading, cited fact checks, site maps and video transcripts through srezAI's remote MCP server.",
+  "author": {
+    "name": "srezAI",
+    "url": "https://srezai.ru"
+  },
+  "homepage": "https://srezai.ru",
+  "repository": "https://github.com/srezai-team/claude-code-srezai",
+  "privacyPolicyUrl": "https://srezai.ru/privacy",
+  "license": "MIT",
+  "keywords": [
+    "srezai",
+    "web-search",
+    "mcp",
+    "research",
+    "fact-check",
+    "russian-web"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "srezAI API key",
+      "description": "API key from https://srezai.ru/dashboard. Stored in Claude Code's credential store and sent only to srezai.ru.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
